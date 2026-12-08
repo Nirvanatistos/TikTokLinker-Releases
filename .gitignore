@@ -1,0 +1,17 @@
+node_modules/
+build/studio-stage/
+build/windows-voices/
+build/windows-voices-check/
+build/iso-tools/
+build/piratetok-vendor-*/
+Releases/
+Comandos/
+SammiComandos/
+Sonidos/
+donations/
+followersdb.txt
+public/lastfollower.txt
+public/lastfollowerprofilepic.png
+.env
+.env.*
+*.log

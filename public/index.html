@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'">
+    <title>TikTok Linker Studio</title>
+    <link rel="stylesheet" href="desktop.css">
+    <script src="vendor/jquery.min.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <img src="logo.png" alt="" width="48" height="48">
+        <h1>TikTok Linker <span>Studio</span></h1>
+        <button id="openCommands" class="secondary" type="button">Comandos SAMMI</button>
+    </header>
+    <main class="workspace">
+        <aside class="workspace-side" aria-label="Controles del directo">
+            <section class="panel">
+                <h2>Conexión</h2>
+                <label for="uniqueIdInput">Usuario de TikTok</label>
+                <input id="uniqueIdInput" type="text" placeholder="@usuario" autocomplete="off" spellcheck="false">
+                <input id="connectButton" class="primary" type="button" value="CONECTAR">
+                <p id="stateText" class="status" role="status">NO CONECTADO</p>
+            </section>
+            <section class="panel">
+                <h2>Lectura en voz alta</h2>
+                <label for="voiceSelect">Voz</label>
+                <select id="voiceSelect"><option value="">Buscando voces de Windows…</option></select>
+                <div class="voice-actions">
+                    <button id="toggleTTS" class="secondary" type="button" aria-pressed="true">Voz activa</button>
+                    <button id="previewTTS" class="secondary" type="button">Probar voz</button>
+                </div>
+                <button id="windowsVoices" class="secondary" type="button">Agregar voces en Windows</button>
+                <p id="voiceStatus" class="status" role="status"></p>
+            </section>
+            <section id="cooldownsPanel" class="panel" style="display:none">
+                <h2>Comandos en espera</h2>
+                <div id="cooldownsList"></div>
+            </section>
+        </aside>
+        <section class="panel chat-container" aria-labelledby="chatHeading">
+            <div class="chat-heading">
+                <h2 id="chatHeading">Chat en vivo</h2>
+                <div id="roomStats" class="stats"></div>
+            </div>
+            <div class="chat-messages" role="log"></div>
+            <p class="chat-empty">Conecta un directo para ver el chat aquí.</p>
+        </section>
+    </main>
+</body>
+</html>

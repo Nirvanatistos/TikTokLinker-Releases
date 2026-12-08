@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comandos</title>
+    <script src="comandos.js" defer></script>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #111214;
+            --panel: #191a1f;
+            --panel-2: #202128;
+            --border: #30323b;
+            --text: #f2f3f5;
+            --muted: #a8abb5;
+            --accent: #8b5cf6;
+            --accent-hover: #9f7aea;
+            --danger: #d9536f;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            min-width: 0;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: clamp(12px, 2.5vw, 28px);
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .page-header { margin-bottom: 20px; }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(21px, 3vw, 29px);
+            letter-spacing: -.5px;
+        }
+
+        .subtitle {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+            gap: 16px;
+        }
+
+        .panel {
+            min-width: 0;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: clamp(14px, 2vw, 18px);
+        }
+
+        .panel-title {
+            margin: 0 0 12px;
+            color: #d9d2ff;
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .command-list {
+            height: min(48vh, 450px);
+            min-height: 160px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 3px;
+        }
+
+        .command-list::-webkit-scrollbar { width: 7px; }
+        .command-list::-webkit-scrollbar-thumb { background: #3a3c47; border-radius: 20px; }
+
+        .command-item {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            align-items: stretch;
+            gap: 5px;
+            margin-bottom: 6px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: var(--panel-2);
+        }
+
+        .command-item.selected {
+            background: #302650;
+            border-color: var(--accent);
+        }
+
+        .command-select {
+            min-width: 0;
+            flex: 1 1 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 8px 10px 11px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .command-select:hover { background: rgba(255, 255, 255, .04); }
+        .command-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .command-timeout { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+
+        .delete-command {
+            flex: 0 0 34px;
+            align-self: center;
+            width: 28px;
+            height: 28px;
+            margin-right: 5px;
+            padding: 0;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #aeb0bb;
+            cursor: pointer;
+            font-size: 23px;
+            font-weight: 400;
+            line-height: 26px;
+        }
+
+        .delete-command:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .empty-state { padding: 28px 10px; color: var(--muted); text-align: center; font-size: 13px; }
+        .form-group { margin-bottom: 15px; }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #d8d9df;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: #121318;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        input:focus { border-color: var(--accent); }
+        .hint { margin-top: 6px; color: var(--muted); font-size: 12px; }
+        .button-row, .footer { display: flex; flex-wrap: wrap; gap: 8px; }
+        .button-row { margin-top: 20px; }
+        .footer { justify-content: flex-end; margin-top: 16px; }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 13px;
+            color: #fff;
+            background: var(--accent);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        button:hover { background: var(--accent-hover); }
+        button:disabled { opacity: .45; cursor: not-allowed; }
+        button.secondary { background: #35363d; }
+        button.secondary:hover { background: #454750; }
+        .footer button { min-width: 120px; }
+
+        @media (max-width: 760px) {
+            .layout { grid-template-columns: 1fr; }
+            .command-list { height: 220px; }
+        }
+
+        @media (max-width: 420px) {
+            body { padding: 10px; }
+            .panel { padding: 12px; }
+            .button-row button { flex: 1 1 100%; }
+            .footer { display: grid; grid-template-columns: 1fr 1fr; }
+            .footer button { min-width: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <h1>Comandos</h1>
+            <p class="subtitle">Administra los comandos y sus tiempos de espera.</p>
+        </header>
+
+        <section class="layout">
+            <div class="panel">
+                <h2 class="panel-title">Comandos guardados</h2>
+                <div id="cmdList" class="command-list">
+                    <div class="empty-state">Cargando comandos...</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="panel-title" id="editorTitle">Nuevo comando</h2>
+                <div class="form-group">
+                    <label for="cmdName">Nombre del comando</label>
+                    <input type="text" id="cmdName" placeholder="Ej: _error" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="cmdTimeout">TimeOut (segundos)</label>
+                    <input type="number" id="cmdTimeout" min="0" step="1" inputmode="numeric" placeholder="0">
+                    <div class="hint">Déjalo vacío para guardar 0 segundos.</div>
+                </div>
+                <div class="button-row">
+                    <button id="addCmdBtn">Añadir comando</button>
+                    <button id="updateCmdBtn" class="secondary" disabled>Guardar cambios</button>
+                    <button id="clearCmdBtn" class="secondary">Limpiar</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <button class="secondary" id="cancelBtn">Cancelar</button>
+            <button id="saveBtn">Aceptar</button>
+        </footer>
+    </main>
+</body>
+</html>

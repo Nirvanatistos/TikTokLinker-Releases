@@ -1,0 +1,27 @@
+{
+  "name": "tiktok-linker-studio",
+  "version": "4.2.6",
+  "description": "Chat de TikTok LIVE, voces de Windows y comandos para SAMMI.",
+  "main": "main.js",
+  "author": "NirvanaRuns",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nirvanatistos/TikTokLinker-Releases.git"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "npm run build:win",
+    "build:win": "node build/stage-studio.js --installer --public",
+    "build:win:offline-voices": "node build/stage-studio.js --installer"
+  },
+  "dependencies": {
+    "piratetok-live-js": "file:vendor/piratetok-live-js-0.3.0-studio.1.tgz"
+  },
+  "devDependencies": {
+    "electron": "39.2.7"
+  }
+}
